@@ -5,6 +5,15 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.1.0] - 2026-11-30
+
+### Added
+- Cartella `slider/images` di `threecommerce/m2-slider` tra quelle convertite dal cron: dalla 1.5.0 lo slider non
+  genera più i suoi WebP e lascia WebP e AVIF a questo modulo.
+
+### Changed
+- README: il comando sull'intero catalogo in produzione va lanciato con `nice -n 19 ionice -c3`.
+
 ## [1.0.2] - 2026-11-30
 
 ### Fixed

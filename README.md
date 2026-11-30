@@ -12,7 +12,7 @@ It fixes the Lighthouse / PageSpeed audit *Serve images in next-gen formats* for
 ## Features
 
 - **Same URLs**: the HTML keeps pointing to `.jpg` / `.png`; the server answers with the lighter format and `Vary: Accept`, so caches and CDNs keep the variants apart.
-- **Cron every 15 minutes**, 300 images per run, on the `pub/media` folders that matter on the storefront: product image cache, categories, WYSIWYG content, Mageplaza blog thumbnails. Images already converted are skipped; if the original changes, they are regenerated.
+- **Cron every 15 minutes**, 300 images per run, on the `pub/media` folders that matter on the storefront: product image cache, categories, WYSIWYG content, Mageplaza blog thumbnails, Threecommerce Slider images. Images already converted are skipped; if the original changes, they are regenerated.
 - **Command** `bin/magento threecommerce:nextgen-images:generate [--static] [--limit=N]`: the whole catalog at once on the first run, or the theme images in `pub/static` with `--static` (run it in the deploy, after static content deploy).
 - **Only when it pays off**: a format is kept only if it is smaller than the original (AVIF also smaller than WebP). Otherwise an empty marker file stops the module from trying again.
 - Quality WebP 80, AVIF 50 (similar look to WebP 80 at 30–40% less weight). Without AVIF support in GD it writes WebP only.
