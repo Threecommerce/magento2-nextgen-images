@@ -5,6 +5,21 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.2.0] - 2026-12-17
+
+### Added
+- Opzione `--theme=Vendor/tema` (ripetibile) per `--static`: solo i temi indicati invece di tutto
+  `pub/static/frontend` (Luma, blank, temi padre), meno immagini e deploy più corto.
+- Opzione `--avif-speed=0-10` per la velocità dell'encoder AVIF; con `--static` il default passa a 8 (circa tre volte
+  più veloce, file un po' più pesanti), il cron e il comando su `pub/media` restano a 6.
+- Riga di avanzamento ogni 50 immagini lavorate, su stderr: utile nelle sessioni SSH e nei deploy lunghi.
+
+### Changed
+- Le immagini sotto i 2 KB (icone, sprite) non si convertono più: si scrivono subito i marcatori `.nowebp`/`.noavif`.
+
+### Removed
+- `imagedestroy()`, che non fa nulla da PHP 8.0 ed è deprecata in PHP 8.5.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added
